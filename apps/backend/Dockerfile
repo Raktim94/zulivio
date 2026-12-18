@@ -57,7 +57,7 @@ RUN apk add --no-cache curl \
 # flattened /app) — pnpm's per-package node_modules/.bin/* entries are
 # symlinks with relative paths back into the root node_modules/.pnpm store,
 # and flattening the tree breaks them silently.
-FROM node:24-alpine AS runtime
+FROM node:24-alpine3.22 AS runtime
 # postgresql16-client (matching the postgres:16-alpine server used
 # everywhere in this app) provides pg_dump/pg_restore for the backup
 # feature; tar is used to archive the uploads volume alongside the DB dump.
